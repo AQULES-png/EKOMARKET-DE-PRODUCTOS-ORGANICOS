@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Tienda Virtual - Productos Orgánicos">
+    <meta name="keywords" content="ECOMARKET, Orgánicos, Tienda, Natural, Productos">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOMARKET</title>
+    <link rel="stylesheet" href="stylo.css">
+    <link rel="stylesheet" href="tablas.css">
+</head>
+
+<script src="carrito.js"></script>
+
+<body>
+
+    <script>
+        let nombre = prompt("Ingrese su nombre:");
+        let edad = prompt("Ingrese su edad:");
+
+        document.write(`<p><strong>Bienvenido ${nombre}</strong></p>`);
+        alert(`Bienvenido(a) al sitio web ECOMARKET, ${nombre}, de ${edad} años.`);
+    </script>
+
+    <header>
+        <h1>ECOMARKET</h1>
+    </header>
+
+    <nav>
+
+        <li><a href="carrito.html">Carrito 🛒</a></li>
+
+        <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Productos</a></li>
+            <li><a href="#">Ofertas</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <aside>
+            <h2>¿Quiénes somos?</h2>
+            <p>ECOMARKET es tu tienda virtual de productos orgánicos y naturales. ¡Bienvenido(a)!</p>
+        </aside>
+
+        <section>
+            <h2>el es "Don michi" el asistente virtual de la tienda ECOMARKET </h2>
+            <img src="../mi pagina web oficial/minino1.jpg" alt="Producto destacado" width="300">
+
+    <h2>Productos Destacados</h2>
+
+    <section class="hero">
+
+    <h1>¡Vive Saludable con Productos 100% Naturales!</h1>
+
+ <section id="productos" class="productos">
+
+  <div class="producto">
+    <img src="imagenes/canasta de verdura.jpg" alt="Verduras orgánicas">
+    <h3>Canasta de Verduras</h3>
+    <p>S/. 30.00</p>
+    <button class="boton-comprar" onclick="agregarAlCarrito('Canasta de Verduras', 30)">Agregar al carrito</button>
+  </div>
+
+  <div class="producto">
+    <img src="imagenes/miel de abeja .jpg" alt="Miel pura" width="260">
+    <h3>Miel de Abeja Pura</h3>
+    <p>S/. 20.00</p>
+    <button class="boton-comprar" onclick="agregarAlCarrito('Miel de Abeja Pura', 20)">Agregar al carrito</button>
+  </div>
+
+  <div class="producto">
+    <img src="imagenes/granola.jpg" alt="Granola artesanal" width="250">
+    <h3>Granola Artesanal</h3>
+    <p>S/. 15.00</p>
+    <button class="boton-comprar" onclick="agregarAlCarrito('Granola Artesanal', 15)">Agregar al carrito</button>
+  </div>
+
+  <div class="producto">
+    <img src="imagenes/producto1.jpg" alt="Cereal barato" width="250">
+    <h3>Cereal Barato</h3>
+    <p>S/. 20.00</p>
+    <button class="boton-comprar" onclick="agregarAlCarrito('Cereal Barato', 20)">Agregar al carrito</button>
+  </div>
+
+  <div class="producto">
+    <img src="imagenes/producto2.jpg" alt="Producto 2" width="300">
+    <h3>Producto 2</h3>
+    <p>S/. 5.00</p>
+    <button class="boton-comprar" onclick="agregarAlCarrito('Producto 2', 5)">Agregar al carrito</button>
+  </div>
+
+  <div class="producto">
+    <img src="imagenes/producto3.jpg" alt="Producto 3" width="300">
+    <h3>Producto 3</h3>
+    <p>Descripción breve del producto.</p>
+    <button class="boton-comprar" onclick="agregarAlCarrito('Producto 3', 7.25)">Agregar al carrito</button>
+  </div>
+
+</section>
+
+    <section id="contacto">
+    <h2>Contacto</h2>
+    <form action="enviar_mensaje.php" method="post" class="formulario-contacto">
+        <div class="campo-formulario">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre">
+        </div>
+
+        <div class="campo-formulario">
+            <label for="email">Correo electrónico:</label>
+            <input type="email" id="email" name="email" required placeholder="ejemplo@email.com">
+        </div>
+
+        <div class="campo-formulario">
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escribe tu mensaje aquí..."></textarea>
+        </div>
+
+        <button type="submit" class="boton-enviar">Enviar</button>
+    </form>
+</section>
+
+<section id="don-michi-chat">
+    <h2>💬 Don Michi - Asistente Virtual</h2>
+    <div id="chat-box" style="height: 200px; overflow-y: auto; background: #ffffff22; padding: 10px; border-radius: 10px; margin-bottom: 10px;"></div>
+    <input type="text" id="user-input" placeholder="Escribe tu pregunta..." style="width: 80%; padding: 5px;">
+    <button onclick="enviarPregunta()">Enviar</button>
+</section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ECOMARKET - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        
+function enviarPregunta() {
+    const input = document.getElementById('user-input');
+    const chatBox = document.getElementById('chat-box');
+    const pregunta = input.value.toLowerCase().trim();
+    input.value = '';
+
+    if (!pregunta) return;
+
+    chatBox.innerHTML += `<p><strong>Tú:</strong> ${pregunta}</p>`;
+
+    let respuesta = "No entendí tu pregunta, ¿puedes repetirla?";
+    if (pregunta.includes("hola") || pregunta.includes("buenas")) {
+        respuesta = "¡Hola humano! Soy Don Michi 🐱 ¿En qué puedo ayudarte hoy?";
+    } else if (pregunta.includes("comprar")) {
+        respuesta = "Puedes ir al carrito 🛒 y finalizar tu compra desde ahí.";
+    } else if (pregunta.includes("productos") || pregunta.includes("ofreces")) {
+        respuesta = "Tenemos miel, granola, verduras frescas y más productos orgánicos 🥦🍯.";
+    } else if (pregunta.includes("ofertas")) {
+        respuesta = "¡Esta semana tenemos granola a solo S/. 15! 😺";
+    } else if (pregunta.includes("gracias")) {
+        respuesta = "¡De nada! Estoy para ayudarte 😸";
+    }
+
+    chatBox.innerHTML += `<p><strong>Don Michi:</strong> ${respuesta}</p>`;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+    
+<div id="chatbot" class="chatbot">
+    <div class="chat-header">
+        <img src="imagenes/minino1.jpg" alt="Don Michi" width="30">
+        <span>Don Michi 😺</span>
+        <button onclick="cerrarChat()">✖</button>
+    </div>
+    <div id="chat-mensajes" class="chat-mensajes">
+        <div class="michi-msg">¡Hola humano! Soy Don Michi 😺 ¿En qué puedo ayudarte hoy?</div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="michi-input" placeholder="Escribe tu pregunta..." onkeydown="if(event.key === 'Enter') enviarMichi()">
+        <button onclick="enviarMichi()">Enviar</button>
+    </div>
+</div>
+
+<button id="abrirChatBtn" onclick="abrirChat()">💬</button> 
+
+</body>
+</html>
+<script>
+function abrirChat() {
+    document.getElementById("chatbot").style.display = "flex";
+    document.getElementById("abrirChatBtn").style.display = "none";
+}
+
+function cerrarChat() {
+    document.getElementById("chatbot").style.display = "none";
+    document.getElementById("abrirChatBtn").style.display = "block";
+}
+
+function enviarMichi() {
+    const input = document.getElementById("michi-input");
+    const mensaje = input.value.trim();
+    if (!mensaje) return;
+
+    const chat = document.getElementById("chat-mensajes");
+    chat.innerHTML += `<div><strong>Tú:</strong> ${mensaje}</div>`;
+
+    // Lógica de respuestas básicas
+    const lower = mensaje.toLowerCase();
+    let respuesta = "Hmm... no entendí bien. ¿Podrías repetirlo?";
+
+    if (lower.includes("hola")) {
+        respuesta = "¡Hola! ¿Buscas algo específico?";
+    } else if (lower.includes("productos")) {
+        respuesta = "Tenemos miel, granola, verduras frescas y más 🌿";
+    } else if (lower.includes("comprar")) {
+        respuesta = "Puedes ir al carrito 🛒 y hacer tu pedido desde ahí.";
+    } else if (lower.includes("ofertas")) {
+        respuesta = "¡Hoy granola a solo S/. 15! 😋";
+    } else if (lower.includes("gracias")) {
+        respuesta = "¡Con gusto, humano! 😺";
+    }
+
+    setTimeout(() => {
+        chat.innerHTML += `<div class="michi-msg">${respuesta}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+    }, 500);
+
+    input.value = "";
+}
+</script>
+
